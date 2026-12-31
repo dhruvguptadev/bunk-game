@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#14100e" />
+    <meta name="description" content="An open-world 3D parody of college life at DTU, Bawana Road. Play in the browser on a PC." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>BUNK: DTU Open World</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-vw-E2zzG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BiF2BuKk.css">
+  </head>
+  <body>
+    <canvas id="view" aria-label="Game view"></canvas>
+
+    <div id="hud" hidden>
+      <div id="vignette"></div>
+      <div id="bubbles"></div>
+      <div id="crosshair"><b></b><b></b><b></b><b></b></div>
+      <div id="combo"></div>
+      <div id="hit"><b></b><b></b></div>
+      <section id="topright">
+        <div id="stars" role="img" aria-label="Wanted level"></div>
+        <div id="cash"></div>
+        <div id="meta"><span id="clock"></span><span id="weather"></span></div>
+        <div id="roll">Attendance <b id="attendance"></b></div>
+        <div id="weapon"><span id="weapon-icon"></span><div><b id="ammo"></b><small id="weapon-name"></small></div></div>
+      </section>
+      <section id="corner">
+        <canvas id="minimap" width="260" height="190" aria-label="Minimap"></canvas>
+        <div id="vitals"><i><b id="health"></b></i><i><b id="armour"></b></i><i><b id="stamina"></b></i></div>
+      </section>
+      <section id="speedo" hidden>
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53.3" /><circle id="speed-arc" cx="60" cy="60" r="53.3" /></svg>
+        <div><b id="speed">0</b><small>km/h</small><em id="gear">N</em></div>
+        <i><b id="vehicle-hp"></b></i>
+        <small id="radio"></small>
+      </section>
+      <div id="timer"></div>
+      <div id="objective"></div>
+      <div id="toast" role="status"></div>
+      <div id="area"></div>
+      <div id="prompt"></div>
+      <ul id="wheel"></ul>
+      <div id="progress"><span id="progress-label"></span><i><b id="progress-fill"></b></i></div>
+      <div id="dialog"><h3 id="dialog-name"></h3><p id="dialog-info"></p><ol id="dialog-list"></ol></div>
+      <div id="banner"><h2 id="banner-title"></h2><p id="banner-sub"></p></div>
+      <div id="subtitle"><b id="subtitle-who"></b><span id="subtitle-text"></span><small id="subtitle-skip">Space to skip</small></div>
+    </div>
+
+    <main id="menu"></main>
+    <div id="boot"><h1>BUNK</h1><p id="boot-text" role="status">Opening the main gate</p><i><b></b></i><button id="boot-retry" hidden>Reload</button></div>
+    <noscript>BUNK needs JavaScript. Turn it on and reload the page.</noscript>
+    <script>
+      addEventListener("error", (e) => {
+        const boot = document.getElementById("boot");
+        if (boot.className) return;
+        boot.className = "failed";
+        document.getElementById("boot-text").textContent = "The game could not load. Check your internet, update Chrome or Edge, then reload.";
+        const retry = document.getElementById("boot-retry");
+        retry.hidden = false;
+        retry.onclick = () => location.reload();
+      }, true);
+    </script>
+  </body>
+</html>

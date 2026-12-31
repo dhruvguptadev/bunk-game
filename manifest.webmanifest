@@ -1,0 +1,11 @@
+{
+  "name": "BUNK: DTU Open World",
+  "short_name": "BUNK",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#b5432b",
+  "theme_color": "#14100e",
+  "icons": [{ "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
