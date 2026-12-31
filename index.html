@@ -7,10 +7,11 @@
     <meta name="description" content="An open-world 3D parody of college life at DTU, Bawana Road. For ages 18 and over. Play in the browser on a laptop or PC." />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="canonical" href="https://bunkdtu.lol/" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <title>BUNK: DTU Open World</title>
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-DkCRyzR4.js"></script>
+    <script type="module" crossorigin src="./assets/index-_RTUaZqX.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-Gv11ic-b.css">
   </head>
   <body>
@@ -57,7 +58,7 @@
     <script>
       addEventListener("error", (e) => {
         const boot = document.getElementById("boot");
-        if (boot.className) return;
+        if (boot.className || e.target.dataset?.goatcounter) return;
         boot.className = "failed";
         document.getElementById("boot-text").textContent = "The game could not load. Check your internet, update Chrome or Edge, then reload.";
         const retry = document.getElementById("boot-retry");
@@ -65,5 +66,6 @@
         retry.onclick = () => location.reload();
       }, true);
     </script>
+    <script data-goatcounter="https://bunkdtu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   </body>
 </html>
